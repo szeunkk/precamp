@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>이미지 실습</title>
+    <style>
+        .강아지배경{
+            width: 250px;
+            height: 250px;
+            background-image: url("./00-dog.jpg");
+            background-size: cover;
+            /* contain: 바둑판보기, cover: 잘라서 보여주기 ... */
+        }
+    </style>
+</head>
+<body>
+    <img src="./00-dog.jpg" width="250px" />
+    <!-- ./ 같은 폴더 안 | ../ 상위폴더 -->
+    <!-- img 태그는 한 곳만 사이즈를 주면 그 비율에 맞게 자동으로 줄어든다 -->
+    <!-- 이미지 위에는 다른 요소들을 올릴 수 없음 | div의 background 이미지로 넣어서 쌓아나가는 개념으로 개발한다고 이해하면 된다 -->
+    <div class="강아지배경">
+        <span>배경이미지 안에는 다른것들을 올리 수 있음</span>
+        <button>버튼</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>슬랙 클론 코딩</title>
+    <link rel="stylesheet" href="./index.css" />
+    <script>
+        let completed = 0
+        function auth_completed(){
+
+            completed = 1
+
+        }
+        
+        function auth_number(){
+            
+            const phone_auth = String(Math.floor(Math.random() * 1000000)).padStart(6, "0")
+            document.getElementById("인증번호").innerText = phone_auth
+
+            document.getElementById("인증완료버튼").style = "background-color: #491449"
+
+            auth_time = 180
+            const timer = setInterval(function (){
+
+                const auth_time_min = Math.floor(auth_time / 60)
+                const auth_time_sec = String(auth_time % 60).padStart(2,"0")
+                document.getElementById("인증타이머").innerText = auth_time_min + ":" + auth_time_sec
+                auth_time = auth_time - 1
+                
+                if(auth_time == -1){
+                    
+                    clearInterval(timer);
+                    document.getElementById("인증타이머").innerText = "0:00"
+                    document.getElementById("인증완료버튼").disabled = true
+
+                }
+                else if(completed == 1){
+
+                    clearInterval(timer);
+                    document.getElementById("인증타이머").innerText = ""
+                    document.getElementById("인증번호버튼").disabled = true
+                    document.getElementById("인증완료버튼").disabled = true
+                    document.getElementById("인증완료버튼").innerText = "인증 완료"
+                    document.getElementById("인증완료버튼").style = "background-color: #C7C7C7"
+                    document.getElementById("가입완료버튼").style = "background-color: #491449"
+
+                }
+                
+            }
+            ,1000)
+
+        }
+
+        function signup_completed(){
+            
+            let date = new Date()
+            const signup_date = date.getFullYear() +"-"+ String(date.getMonth() + 1).padStart(2,"0") + "-" + String(date.getDate()).padStart(2,"0")
+
+            alert( "회원가입을 축하합니다.\n" + "(가입일시 : " + signup_date + ")" )
+            
+            
+            completed = 0
+            document.getElementById("인증번호").innerText = "000000"
+            document.getElementById("인증타이머").innerText = ""
+            document.getElementById("인증번호버튼").disabled = false
+            document.getElementById("인증완료버튼").disabled = false
+            document.getElementById("인증완료버튼").innerText = "인증 하기"
+            document.getElementById("가입완료버튼").style = "background-color: #C7C7C7"            
+
+        }
+
+    </script>
+</head>
+<body>
+     <!-- 구조를 파악할 때, space-between으로 쪼갤 수 있는 지 여부로 파악하면 명확하게 파악 가능 -->
+    <div class="가장큰배경">
+        <div class="헤더">
+            <div class="헤더__왼쪽영역">
+                <img src="./assets/icons/arrow_left.png" width="32px" height="32px" />
+                <img src="./assets/icons/arrow_right.png" width="32px" height="32px" />
+                <img src="./assets/icons/time.png" width="32px" height="32px" />
+            </div>
+            <div class="헤더__오른쪽영역">
+                <img src="./assets/images/searchbar.png" width="920px" height="48px" />
+                <div class="헤더__오른쪽영역__프로필설정">
+                    <img src="./assets/icons/badge.png" width="111px" height="48px" />
+                    <img src="./assets/icons/help.png" width="32px" height="32px" />
+                </div>
+            </div>
+        </div>
+        <div class="바디">
+            <div class="바디__사이드바왼쪽">
+                <div class="바디__사이드바왼쪽__위">
+                    <div class="바디__사이드바왼쪽__아이콘">
+                        <img src="./assets/images/channel_image.png" width="40px" height="40px"/>
+                    </div>
+                    <div class="사이드바왼쪽__아이콘__상세">
+                        <img src="./assets/icons/home.png" />
+                        홈
+                    </div>
+                    <div class="사이드바왼쪽__아이콘__상세">
+                        <img src="./assets/icons/chat.png" />
+                        대화
+                    </div>
+                    <div class="사이드바왼쪽__아이콘__상세">
+                        <img src="./assets/icons/notifications.png" />
+                        알림
+                    </div>
+                    <div class="사이드바왼쪽__아이콘__상세">
+                        <img src="./assets/icons/bookmark.png" />
+                        북마크
+                    </div>
+                    <div class="사이드바왼쪽__아이콘__상세">
+                        <img src="./assets/icons/more_meatball.png" />
+                        더 보기
+                    </div>
+                </div>
+                <div class="바디__사이드바왼쪽__아래">
+
+                </div>
+            </div>
+            <!-- bem 방식으로 작성하는 것이 수정하기도 용이하고 명확함 -->
+            <div class="바디__메인">
+                <div class="바디__메인__메뉴">
+                    <div class="메인__메뉴__타이틀">
+                        <div>코드캠프</div>
+                        <div>
+                            <img src="./assets/icons/filter.png" width="24px" height="24px" />
+                            <img src="./assets/icons/edit.png" width="24px" height="24px" />
+                        </div>
+                    </div>
+                    <div class="메인__메뉴__서약서">
+                        <img src="./assets/icons/contract_edit.png" width="24px" height="24px" />
+                        서약서 자세히 보기
+                    </div>
+                    <hr />
+                    <div class="메인__메뉴__영역">
+                        <div class="메뉴__영역__타이틀">
+                            <div class="영역__타이틀__내용">
+                                <img src="./assets/icons/logo_codecamp.png" width="24px" height="24px" />
+                                코드캠프 13기
+                            </div>
+                            <button class="영역__타이틀__버튼">수강중</button>
+                        </div>
+                        <div class="메뉴__영역__수강생">
+                            <div class="메뉴__영역__타이틀">
+                                <div class="영역__타이틀__내용">
+                                    <img src="./assets/icons/group.png" width="24px" height="24px" />
+                                    수강생 리스트
+                                </div>
+                                <img src="./assets/icons/arrow_down.png" width="24px" height="24px" />
+                            </div>
+                            <div class="영역__수강생__리스트">
+                                <div class="수강생__리스트">현재 가입한 멤버가 없어요.<br />회원가입 해보세요.</div>
+                                <button class="영역__수강생__가입하기">
+                                    <img src="./assets/icons/person_add.png" width="24px" height="24px" >
+                                    가입하기
+                                </button>
+                            </div>
+                        </div>
+                        <div class="메뉴__영역__채널">
+                            <div class="메뉴__영역__타이틀">
+                                <div class="영역__타이틀__내용">
+                                    <img src="./assets/icons/channel_list.png" width="24px" height="24px" />
+                                    채널
+                                </div>
+                                <img src="./assets/icons/arrow_down.png" width="24px" height="24px" />
+                            </div>
+                            <div class="영역__채널__리스트">
+                                <div class="영역__채널__채널명">
+                                    <img src="./assets/icons/tag.png" width="20px" height="20px">
+                                    채널 1
+                                </div>
+                                <div class="영역__채널__채널명">
+                                    <img src="./assets/icons/tag.png" width="20px" height="20px">
+                                    채널 2
+                                </div>
+                                <div class="영역__채널__채널명">
+                                    <img src="./assets/icons/tag.png" width="20px" height="20px">
+                                    채널 3
+                                </div>
+                                <div class="영역__채널__채널명">
+                                    <img src="./assets/icons/tag.png" width="20px" height="20px">
+                                    채널 4
+                                </div>
+                            </div>
+                        </div>
+                        <div class="메뉴__영역__타이틀">
+                            <div class="영역__타이틀__내용">
+                                <img src="./assets/icons/skull.png" width="24px" height="24px" />
+                                차단 멤버 리스트
+                            </div>
+                            <img src="./assets/icons/arrow_down.png" width="24px" height="24px" />
+                        </div>
+                    </div>
+                </div>
+                <div class="바디__메인__회원가입">
+                    <div class="회원가입__타이틀">코드캠프에 가입하고<br />개발자로 커리어 점프 하세요.
+                    </div>
+                    <div class="회원가입__입력">
+                        <div class="회원가입__입력__텍스트">
+                            <div class="회원가입__텍스트">이름</div>
+                            <input type="text" class="회원가입__인풋__텍스트" placeholder="이름을 입력해 주세요."/>
+                        </div>
+                        <div class="회원가입__입력__텍스트">
+                            <div class="회원가입__텍스트">이메일</div>
+                            <input type="text" class="회원가입__인풋__텍스트" placeholder="네이버,구글,한메일,카카오 계정만 입력"/>
+                        </div>
+                        <div class="회원가입__입력__텍스트">
+                            <div class="회원가입__텍스트">비밀번호</div>
+                            <input type="password" class="회원가입__인풋__텍스트" placeholder="비밀번호를 입력해 주세요."/>
+                        </div>
+                        <div class="회원가입__입력__텍스트">
+                            <div class="회원가입__텍스트">전화번호</div>
+                            <input type="text" class="회원가입__인풋__텍스트" placeholder="010으로 시작, '-'를 꼭 입력해 주세요."/>
+                        </div>
+                        <div class="회원가입__입력__인증">
+                            <div class="입력__인증__번호">
+                                <div id="인증번호">000000</div>
+                                <button id="인증번호버튼" onclick="auth_number()">인증번호 요청</button>
+                            </div>
+                            <div class="입력__인증__타이머">
+                                <div id="인증타이머"> </div>
+                                <button id="인증완료버튼" onclick="auth_completed()">인증 하기</button>
+                            </div>
+                        </div>
+                        <div class="회원가입__입력__자기소개">
+                            <div class="회원가입__텍스트">자기소개</div>
+                            <textarea placeholder="자기소개를 입력해 주세요."></textarea>
+                        </div>
+                        <div class="회원가입__입력__성별">
+                            <div class="회원가입__텍스트">성별</div>
+                            <div class="입력__성별__라디오">
+                                <div class="성별__라디오">
+                                    <input type="radio" name="성별" class="라디오버튼" />남성
+                                </div>
+                                <div class="성별__라디오">
+                                    <input type="radio" name="성별" class="라디오버튼" />여성
+                                </div>
+                            </div>
+                        </div>
+                        <div class="회원가입__입력__체크박스">
+                            <input type="checkbox" class="입력__체크박스" />집에는 씻으러만 가는데 동의합니다.
+                        </div>
+                        <button id="가입완료버튼" class="회원가입__가입버튼" onclick="signup_completed()">가입</button>
+                    </div>
+                </div>
+                <div class="바디__메인__사진">
+
+                </div>
+            </div>
+            <div class="바디__사이드바오른쪽">
+                <!-- 실제로는 빈 공간이지만, AI 바이브코딩을 위해서는 빈 공간이라도 div를 만들어주는 것이 좋음 -->
+            </div>
+        </div>
+        <div class="푸터">
+
+        </div>
+    </div>
+</body>
+</html>

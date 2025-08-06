@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>flex-box 실습</title>
+    <style>
+        .부모{
+            width: 500px;
+            height: 500px;
+            background-color: aqua;
+            display: flex;
+            flex-direction: row;
+            /* flex 박스 기본값은 row */
+            /* justify-content: center; */
+            justify-content: space-between;
+            align-items: center;
+            /* align-items는 flex-direction의 수직방향 정렬 */
+        }
+        .자식1{
+            width: 150px;
+            height: 150px;
+            background-color: yellow;
+        }
+        .자식2{
+            width: 150px;
+            height: 150px;
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+    <div class="부모">
+        <div class="자식1">노란상자</div>
+        <div class="자식2">핑크상자</div>
+    </div>
+</body>
+</html>

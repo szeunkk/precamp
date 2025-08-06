@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>기초 CSS 실습</title>
+    <style>
+        #노란상자{
+            width: 200px;
+            height: 200Px;
+            background-color: yellow;
+            padding: 50px;
+            border: 20px solid blue;
+        }
+        .핑크상자{
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+        button{
+            color: blue;
+            margin: 10px;
+        }
+        *{
+            box-sizing: border-box;
+            /* border-box : 테두리를 기준으로 박스 사이즈를 정함 */
+            /* 디폴트 값은 내용 박스(content-box) >> 테두리 박스(border-box)로 변경해야 figma의 디자인과 비슷하게 만들 수 있음 */
+        }
+    </style>
+</head>
+<body>
+    <div id="노란상자">아이디</div>
+
+    <div class="핑크상자">클래스</div>
+    
+    <button>버튼1</button>
+    <button>버튼2</button>
+    <button>버튼3</button>
+</body>
+</html>

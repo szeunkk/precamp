@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>나만의 회원가입 실습</title>
+</head>
+<body>
+    <!-- 이것은 회원가입 폼입니다 -->
+    <h1>회원가입</h1>
+    <input type="text" placeholder="이메일을 입력해 주세요." /><br />
+    <input type="text" placeholder="이름을 입력해 주세요." /><br />
+    <input type="password" placeholder="비밀번호를 입력해 주세요." /><br />
+    <input type="password" placeholder="비밀번호를 다시 입력해 주세요." /><br />
+    <select>
+        <option disabled selected>지역을 선택하세요.</option>
+        <option>서울</option>
+        <option>경기</option>
+        <option>부산</option>
+    </select><br />
+    <input type="radio" name="내가만든그룹" />여성
+    <input type="radio" name="내가만든그룹" />남성<br /> 
+        <!-- 라디오 버튼에서 중복선택이 되지 않기 위해서는 input의 name 속성으로 그룹 설정 필요 -->
+    <input type="checkbox" /> 이용약관 개인정보 수집에 동의합니까?
+    <hr />
+        <!-- 실무에서는 css로 밑줄을 긋는 경우도 많음 -->
+    <button>
+        <h1>가입하기</h1>
+    </button>
+    <!-- <input type="button" value="가입할래?" /> -->
+    <!-- input의 button 속성으로도 버튼을 만들 수 있지만, 실무에서는 button 태그를 더 많이 씀. button 태그는 태그 안에 태그를 쓸 수 있음 -->
+</body>
+</html>
